@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine?</title>
+  <style>
+    :root{
+      --bg1:#ffb366;
+      --bg2:#ffe4cc;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --yes:#ff6b35;
+      --yesHover:#ff5722;
+      --no:#6b7280;
+      --shadow: 0 20px 60px rgba(255, 107, 53, .15);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(circle at 20% 10%, #fff 0 12%, transparent 13%),
+                  radial-gradient(circle at 90% 30%, #fff 0 10%, transparent 11%),
+                  radial-gradient(circle at 40% 90%, #fff 0 9%, transparent 10%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-y: auto;
+      padding:24px;
+    }
+
+    .heart{
+      position:absolute;
+      width:18px;
+      height:18px;
+      transform: rotate(45deg);
+      background: rgba(255, 107, 53, .25);
+      animation: floatUp 10s linear infinite;
+      border-radius: 4px;
+      filter: blur(.2px);
+      pointer-events: none;
+      
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:18px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before{ left:-9px; top:0; }
+    .heart::after{ left:0; top:-9px; }
+
+    @keyframes floatUp{
+      from{ transform: translateY(40vh) rotate(45deg); opacity:.0; }
+      10%{ opacity:1; }
+      to{ transform: translateY(-70vh) rotate(45deg); opacity:0; }
+    }
+
+    .container{
+      width:min(720px, 100%);
+      position:relative;
+      z-index:10;
+      margin: auto;
+    }
+
+    .card{
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.65);
+      border-radius:28px;
+      box-shadow: var(--shadow);
+      padding:24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255, 107, 53, .12);
+      border: 1px solid rgba(255, 107, 53, .18);
+      font-weight:600;
+      margin-bottom:14px;
+    }
+
+    h1{
+      margin:8px 0 8px;
+      font-size: clamp(26px, 4vw, 44px);
+      letter-spacing: -0.02em;
+    }
+
+    p{
+      margin: 0 0 18px;
+      font-size: 16px;
+      line-height: 1.5;
+      opacity: .9;
+    }
+
+    .stage{
+      position:relative;
+      height: 170px;
+      margin-top: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.55);
+      border: 1px dashed rgba(255, 107, 53, .25);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .buttons{
+      position:relative;
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+    }
+
+    button{
+      border:0;
+      cursor:pointer;
+      padding: 14px 18px;
+      font-weight:800;
+      border-radius: 16px;
+      font-size: 16px;
+      transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.12);
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    #yesBtn{
+      background: var(--yes);
+      color: white;
+      position:absolute;
+      left: 28%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+    }
+    #yesBtn:hover{ background: var(--yesHover); }
+
+    #noBtn{
+      background: #e5e7eb;
+      color: #111827;
+      position:absolute;
+      left: 62%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+    }
+
+    .tiny{
+      font-size: 13px;
+      opacity: .75;
+      margin-top: 14px;
+    }
+
+    .hidden{ display:none; }
+
+    .photo{
+      width: min(320px, 100%);
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      overflow:hidden;
+      margin: 16px auto 16px;
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 18px 50px rgba(255, 107, 53, .2);
+      background: rgba(255,255,255,.6);
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .msg{
+      text-align:center;
+      font-size: 17px;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .submsg{
+      text-align:center;
+      margin-top: 8px;
+      font-size: 15px;
+      opacity: .9;
+      line-height: 1.5;
+    }
+
+    .back{
+      display:block;
+      margin: 16px auto 0;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow:none;
+      font-weight:800;
+      padding: 10px 14px;
+      border-radius: 14px;
+    }
+
+    /* Mobile optimizations */
+    @media (max-height: 700px) {
+      .photo {
+        width: min(280px, 100%);
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 36px);
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart" style="left:10%; animation-duration: 9s; animation-delay: 0s;"></div>
+  <div class="heart" style="left:25%; animation-duration: 11s; animation-delay: 1s;"></div>
+  <div class="heart" style="left:55%; animation-duration: 10s; animation-delay: 2s;"></div>
+  <div class="heart" style="left:70%; animation-duration: 12s; animation-delay: .5s;"></div>
+  <div class="heart" style="left:85%; animation-duration: 8.5s; animation-delay: 1.6s;"></div>
+
+  <div class="container">
+    <div id="page1" class="card">
+      <div class="badge">💌 A tiny question…</div>
+      <h1>Will you be my valentines?</h1>
+      <p>I promise it's the easiest "yes" you'll make today 😇</p>
+
+      <div class="stage" id="stage">
+        <div class="buttons">
+          <button id="yesBtn" type="button">Yes 💖</button>
+          <button id="noBtn" type="button" aria-label="No">No 🙈</button>
+        </div>
+      </div>
+
+      <div class="tiny">Tip: try to click "No"… if you can 😉</div>
+    </div>
+
+    <div id="page2" class="card hidden">
+      <div class="badge">🥰 Aas mahi ta mah!</div>
+      <h1>Yayyyyy!</h1>
+
+      <div class="photo">
+        <img src="photo.jpeg" alt="Us" />
+      </div>
+
+      <div class="msg">Asheghetam 💘</div>
+      <div class="submsg">
+        I'm so lucky to have you. <br/>
+        Happy Valentine's Day, my love ❤️
+      </div>
+
+      <button class="back" id="backBtn" type="button">Back</button>
+    </div>
+  </div>
+
+  <script>
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const stage  = document.getElementById("stage");
+    const backBtn = document.getElementById("backBtn");
+
+    function showPage2(){
+      page1.classList.add("hidden");
+      page2.classList.remove("hidden");
+    }
+    function showPage1(){
+      page2.classList.add("hidden");
+      page1.classList.remove("hidden");
+    }
+
+    yesBtn.addEventListener("click", showPage2);
+    backBtn.addEventListener("click", showPage1);
+
+    function moveNoButton(){
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const padding = 16;
+      const maxX = stageRect.width - btnRect.width - padding;
+      const maxY = stageRect.height - btnRect.height - padding;
+
+      const x = padding + Math.random() * maxX;
+      const y = padding + Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "translate(0, 0)";
+    }
+
+    // Desktop hover
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    // Mobile/touch: move when finger gets close / touches
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+
+    // Optional: also move when pointer enters (covers stylus etc.)
+    noBtn.addEventListener("pointerenter", moveNoButton);
+
+    // Start with a slightly randomized "No" so it feels alive
+    window.addEventListener("load", () => setTimeout(moveNoButton, 300));
+  </script>
+</body>
+</html>
